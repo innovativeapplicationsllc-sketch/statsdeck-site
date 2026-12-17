@@ -400,22 +400,35 @@ a:hover{color:var(--brand-dark)}
 .faq-a .tool-cols:last-child{margin-bottom:0}
 .faq-a .tool-cols code{justify-self:start;font-family:'JetBrains Mono',monospace;font-size:.85em;background:var(--brand-soft);color:var(--brand-dark);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
 
-/* ---------- playoff countdown ---------- */
+/* ---------- countdowns: Super Bowl LXI + 2027 season kickoff (side by side on desktop, stacked on phones) ---------- */
+.countdown-pair{display:grid;grid-template-columns:1fr;gap:24px}
 .countdown-card{
   background:var(--paper-2);border:1px solid var(--line);
   border-radius:var(--radius);padding:44px 32px;text-align:center;
+  display:flex;flex-direction:column;
 }
-.countdown-card h2{font-size:clamp(1.7rem,3.6vw,2.6rem);margin:0 0 18px}
+.countdown-card h2{font-size:clamp(1.7rem,3.6vw,2.6rem);margin:0 0 18px;text-wrap:balance}
 .countdown-ball{height:1em;width:1em;vertical-align:-0.12em}
-.countdown-matchup{font-size:clamp(1.4rem,3.2vw,2.2rem);margin:0 0 10px}
-.cd-ne{color:#1B4F8F}   /* Week 15 line blue (was Patriots navy, lightened) */
-.countdown-when{color:var(--ink-soft);font-size:1rem;margin:0 0 30px}
-.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:640px;margin:0 auto}
+.countdown-matchup{font-size:clamp(1.4rem,3.2vw,2.2rem);margin:0 0 10px;text-wrap:balance}
+.cd-blue{color:#1B4F8F}   /* countdown sub-heading blue */
+.cd-brand{color:var(--brand)}   /* countdown sub-heading in the CTA button blue */
+.countdown-when{color:var(--ink-soft);font-size:1rem;margin:0 0 30px;text-wrap:balance}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;max-width:640px;margin:auto auto 0}   /* margin-top:auto pins the grid to the card bottom so both grids line up */
 .countdown-cell{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 8px}
 .countdown-num{font-size:clamp(2.2rem,5vw,3.4rem)}
 .countdown-label{color:var(--ink-soft);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
 .countdown-kickoff{grid-column:1/-1;font-size:clamp(2.2rem,5vw,3.4rem)}
 @media(max-width:820px){.countdown-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:821px){
+  /* two cards at half width: smaller cells, and minmax(0,1fr) so a cell can never push the grid wider */
+  .countdown-pair{grid-template-columns:1fr 1fr}
+  .countdown-card{padding:36px 24px}
+  .countdown-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .countdown-cell{padding:14px 4px}
+  .countdown-num{font-size:clamp(1.8rem,3.4vw,2.8rem)}
+  .countdown-label{font-size:.72rem;letter-spacing:.04em}
+  .countdown-kickoff{font-size:clamp(1.8rem,3.4vw,2.8rem)}
+}
 
 /* ---------- closer ---------- */
 .closer{padding:88px 0;border-top:1px solid var(--line);text-align:center}
@@ -964,49 +977,66 @@ footer{border-top:1px solid var(--line);background:var(--paper-2);padding:42px 0
   </div>
 </section>
 
-<!-- ========== PLAYOFF COUNTDOWN ========== -->
+<!-- ========== COUNTDOWNS: SUPER BOWL LXI + 2027 SEASON KICKOFF ========== -->
 <section class="block" id="playoffs">
   <div class="wrap">
-    <div class="countdown-card">
-      <h2>Countdown to the Playoffs <svg class="countdown-ball" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(-35 50 50)"><path d="M50 26 C72 26 88 38 88 50 C88 62 72 74 50 74 C28 74 12 62 12 50 C12 38 28 26 50 26 Z" fill="#8A4B22" stroke="#5E3115" stroke-width="3"/><line x1="34" y1="50" x2="66" y2="50" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><line x1="40" y1="44" x2="40" y2="56" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><line x1="46" y1="43" x2="46" y2="57" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><line x1="54" y1="43" x2="54" y2="57" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><line x1="60" y1="44" x2="60" y2="56" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/></g></svg></h2>
-      <p class="display countdown-matchup"><span class="cd-ne">Week 15 – Fantasy Football</span></p>
-      <p class="countdown-when">Starts Thursday, December 17, 2026 · 5:15 PM PT / 8:15 PM ET</p>
-      <div class="countdown-grid" id="countdown-grid">
-        <div class="countdown-cell"><div class="display countdown-num" id="cd-days">--</div><div class="countdown-label">Days</div></div>
-        <div class="countdown-cell"><div class="display countdown-num" id="cd-hours">--</div><div class="countdown-label">Hours</div></div>
-        <div class="countdown-cell"><div class="display countdown-num" id="cd-mins">--</div><div class="countdown-label">Minutes</div></div>
-        <div class="countdown-cell"><div class="display countdown-num" id="cd-secs">--</div><div class="countdown-label">Seconds</div></div>
+    <div class="countdown-pair">
+      <div class="countdown-card">
+        <h2>Countdown to Super Bowl LXI <svg class="countdown-ball" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(-35 50 50)"><path d="M50 26 C72 26 88 38 88 50 C88 62 72 74 50 74 C28 74 12 62 12 50 C12 38 28 26 50 26 Z" fill="#8A4B22" stroke="#5E3115" stroke-width="3"/><line x1="34" y1="50" x2="66" y2="50" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><line x1="40" y1="44" x2="40" y2="56" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><line x1="46" y1="43" x2="46" y2="57" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><line x1="54" y1="43" x2="54" y2="57" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><line x1="60" y1="44" x2="60" y2="56" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/></g></svg></h2>
+        <p class="display countdown-matchup"><span class="cd-brand">SoFi Stadium · Inglewood, CA</span></p>
+        <p class="countdown-when">Sunday, February 14, 2027&nbsp;· 3:30 PM PT / 6:30 PM ET</p>
+        <div class="countdown-grid" id="sb-grid">
+          <div class="countdown-cell"><div class="display countdown-num" id="sb-days">--</div><div class="countdown-label">Days</div></div>
+          <div class="countdown-cell"><div class="display countdown-num" id="sb-hours">--</div><div class="countdown-label">Hours</div></div>
+          <div class="countdown-cell"><div class="display countdown-num" id="sb-mins">--</div><div class="countdown-label">Minutes</div></div>
+          <div class="countdown-cell"><div class="display countdown-num" id="sb-secs">--</div><div class="countdown-label">Seconds</div></div>
+        </div>
       </div>
-      <div class="plat-row" aria-hidden="true">
-        <img src="/img/platform/sleeper-logo-v1.png" width="96" height="96" alt="" />
-        <img src="/img/platform/espn-logo-v1.png" width="96" height="96" alt="" />
-        <img src="/img/platform/yahoo-logo-v1.png" width="96" height="96" alt="" />
+      <div class="countdown-card">
+        <h2>Countdown to 2027 Season Kickoff <svg class="countdown-ball" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(-35 50 50)"><path d="M50 26 C72 26 88 38 88 50 C88 62 72 74 50 74 C28 74 12 62 12 50 C12 38 28 26 50 26 Z" fill="#8A4B22" stroke="#5E3115" stroke-width="3"/><line x1="34" y1="50" x2="66" y2="50" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><line x1="40" y1="44" x2="40" y2="56" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><line x1="46" y1="43" x2="46" y2="57" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><line x1="54" y1="43" x2="54" y2="57" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/><line x1="60" y1="44" x2="60" y2="56" stroke="#FFF8EC" stroke-width="3.5" stroke-linecap="round"/></g></svg></h2>
+        <p class="display countdown-matchup"><span class="cd-blue">Fantasy Football Week 1</span></p>
+        <p class="countdown-when">Thursday, September 9, 2027&nbsp;· 5:20 PM PT / 8:20 PM ET</p>
+        <div class="countdown-grid" id="s27-grid">
+          <div class="countdown-cell"><div class="display countdown-num" id="s27-days">--</div><div class="countdown-label">Days</div></div>
+          <div class="countdown-cell"><div class="display countdown-num" id="s27-hours">--</div><div class="countdown-label">Hours</div></div>
+          <div class="countdown-cell"><div class="display countdown-num" id="s27-mins">--</div><div class="countdown-label">Minutes</div></div>
+          <div class="countdown-cell"><div class="display countdown-num" id="s27-secs">--</div><div class="countdown-label">Seconds</div></div>
+        </div>
       </div>
+    </div>
+    <div class="plat-row" aria-hidden="true">
+      <img src="/img/platform/sleeper-logo-v1.png" width="96" height="96" alt="" />
+      <img src="/img/platform/espn-logo-v1.png" width="96" height="96" alt="" />
+      <img src="/img/platform/yahoo-logo-v1.png" width="96" height="96" alt="" />
     </div>
   </div>
 </section>
 <script>
 (function(){
-  var target = Date.UTC(2026, 11, 18, 1, 15, 0);   /* 2026-12-18T01:15:00Z — Thu Dec 17, 5:15 PM PT, Week 15 kickoff */
-  var grid = document.getElementById('countdown-grid');
-  var el = {d:document.getElementById('cd-days'), h:document.getElementById('cd-hours'),
-            m:document.getElementById('cd-mins'), s:document.getElementById('cd-secs')};
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
-  function tick(){
-    var left = target - Date.now();
-    if (left <= 0) {
-      grid.innerHTML = '<div class="display countdown-kickoff">Playoffs are live!</div>';
-      clearInterval(timer);
-      return;
+  function startCountdown(target, prefix, liveText){
+    var grid = document.getElementById(prefix + '-grid');
+    var el = {d:document.getElementById(prefix + '-days'), h:document.getElementById(prefix + '-hours'),
+              m:document.getElementById(prefix + '-mins'), s:document.getElementById(prefix + '-secs')};
+    var timer = null;
+    function tick(){
+      var left = target - Date.now();
+      if (left <= 0) {
+        grid.innerHTML = '<div class="display countdown-kickoff">' + liveText + '</div>';
+        if (timer !== null) clearInterval(timer);
+        return false;
+      }
+      var s = Math.floor(left / 1000);
+      el.d.textContent = Math.floor(s / 86400);
+      el.h.textContent = pad(Math.floor(s / 3600) % 24);
+      el.m.textContent = pad(Math.floor(s / 60) % 60);
+      el.s.textContent = pad(s % 60);
+      return true;
     }
-    var s = Math.floor(left / 1000);
-    el.d.textContent = Math.floor(s / 86400);
-    el.h.textContent = pad(Math.floor(s / 3600) % 24);
-    el.m.textContent = pad(Math.floor(s / 60) % 60);
-    el.s.textContent = pad(s % 60);
+    if (tick()) timer = setInterval(tick, 1000);   /* already past the target: show the line, start no timer */
   }
-  tick();
-  var timer = setInterval(tick, 1000);
+  startCountdown(Date.UTC(2027, 1, 14, 23, 30, 0), 'sb', 'Super Bowl LXI is live!');      /* 2027-02-14T23:30:00Z — Sun Feb 14, 3:30 PM PST */
+  startCountdown(Date.UTC(2027, 8, 10, 0, 20, 0), 's27', 'The 2027 season is live!');     /* 2027-09-10T00:20:00Z — Thu Sep 9, 5:20 PM PDT */
 })();
 </script>
 
